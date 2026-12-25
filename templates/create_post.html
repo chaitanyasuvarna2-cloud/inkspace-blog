@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit{% else %}Create{% endif %} Story | InkSpace{% endblock %}
+
+{% block content %}
+<section class="form-card editor-card">
+    <p class="eyebrow">YOUR CREATIVE SPACE</p>
+
+    <h1>{% if editing %}Edit your story.{% else %}Publish a story.{% endif %}</h1>
+    <p>Give your ideas a title and let your writing do the rest.</p>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        {{ form.title.label }}
+        {{ form.title(placeholder="Give your story a title") }}
+        {% for error in form.title.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.subtitle.label }}
+        {{ form.subtitle(placeholder="A short description") }}
+        {% for error in form.subtitle.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.body.label }}
+        {{ form.body(placeholder="Start writing your story...", rows="12") }}
+        {% for error in form.body.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.submit(
+            class_="button full-button",
+            value="Save Changes" if editing else "Publish Story"
+        ) }}
+    </form>
+</section>
+{% endblock %}

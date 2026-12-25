@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | InkSpace{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Continue your journey.</h1>
+    <p>Log in to manage and publish your stories.</p>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        {{ form.email.label }}
+        {{ form.email(placeholder="you@example.com") }}
+        {% for error in form.email.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.password.label }}
+        {{ form.password(placeholder="Your password") }}
+        {% for error in form.password.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.submit(class_="button full-button") }}
+    </form>
+
+    <p class="form-bottom">
+        New to InkSpace? <a href="{{ url_for('register') }}">Create account</a>
+    </p>
+</section>
+{% endblock %}

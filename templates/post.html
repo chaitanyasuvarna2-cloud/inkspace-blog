@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | InkSpace{% endblock %}
+
+{% block content %}
+<article class="article-page">
+    <a class="back-link" href="{{ url_for('home') }}">← Back to stories</a>
+
+    <p class="eyebrow">A STORY ON INKSPACE</p>
+    <h1>{{ post.title }}</h1>
+
+    <h3 class="article-subtitle">{{ post.subtitle }}</h3>
+
+    <p class="post-meta">
+        Written by {{ post.author.name }}
+        · {{ post.created_at.strftime("%d %b %Y") }}
+    </p>
+
+    <div class="article-body">{{ post.body }}</div>
+
+    {% if current_user.is_authenticated
+          and current_user.id == post.author_id %}
+
+        <div class="owner-actions">
+            <a class="button" href="{{ url_for('edit_post', post_id=post.id) }}">
+                Edit Story
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('delete_post', post_id=post.id) }}"
+                  onsubmit="return confirm('Delete this article?');">
+                {{ delete_form.hidden_tag() }}
+                {{ delete_form.submit(class_="delete-button") }}
+            </form>
+        </div>
+    {% endif %}
+</article>
+{% endblock %}

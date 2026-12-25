@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explore | InkSpace{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">A COMMUNITY OF THINKERS & CREATORS</p>
+    <h1>Stories worth<br><span>sharing.</span></h1>
+    <p class="hero-text">
+        Discover ideas, explore perspectives and publish your own stories.
+    </p>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('create_post') }}" class="button">Write a Story</a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="button">Start Writing</a>
+    {% endif %}
+</section>
+
+<section class="articles">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">THE LATEST</p>
+            <h2>Explore Stories</h2>
+        </div>
+        <span>{{ posts|length }} articles</span>
+    </div>
+
+    {% if posts %}
+        <div class="post-grid">
+            {% for post in posts %}
+                <article class="post-card">
+                    <p class="post-meta">
+                        BY {{ post.author.name|upper }}
+                    </p>
+
+                    <h3>
+                        <a href="{{ url_for('show_post', post_id=post.id) }}">
+                            {{ post.title }}
+                        </a>
+                    </h3>
+
+                    <p class="subtitle">{{ post.subtitle }}</p>
+
+                    <a class="read-link"
+                       href="{{ url_for('show_post', post_id=post.id) }}">
+                        Read article →
+                    </a>
+
+                    {% if current_user.is_authenticated
+                          and current_user.id == post.author_id %}
+                        <a class="edit-link"
+                           href="{{ url_for('edit_post', post_id=post.id) }}">
+                            Edit your post
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No stories yet.</h3>
+            <p>Be the first person to publish an article.</p>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('create_post') }}" class="button">
+                    Publish the first story
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="button">
+                    Join and write
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

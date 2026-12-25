@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | InkSpace{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">BECOME A CONTRIBUTOR</p>
+    <h1>Create your account.</h1>
+    <p>Join the community and start sharing your ideas.</p>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        {{ form.name.label }}
+        {{ form.name(placeholder="Your full name") }}
+        {% for error in form.name.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.email.label }}
+        {{ form.email(placeholder="you@example.com") }}
+        {% for error in form.email.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.password.label }}
+        {{ form.password(placeholder="At least 8 characters") }}
+        {% for error in form.password.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(placeholder="Repeat your password") }}
+        {% for error in form.confirm_password.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+
+        {{ form.submit(class_="button full-button") }}
+    </form>
+
+    <p class="form-bottom">
+        Already a member? <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</section>
+{% endblock %}
