@@ -1,4 +1,3 @@
-
 import os
 from datetime import datetime, timezone
 
@@ -11,7 +10,7 @@ from flask_login import (
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from forms import RegisterForm, LoginForm, PostForm, DeleteForm
-
+from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
 
@@ -32,7 +31,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 os.makedirs(app.instance_path, exist_ok=True)
 
 db = SQLAlchemy(app)
-
+csrf = CSRFProtect(app)
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
